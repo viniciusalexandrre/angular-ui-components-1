@@ -48,6 +48,15 @@
   }
 }
 
+:host(.ui-button-expand) {
+  background: var(--b4, #b5c6f9);
+  border: 1px solid var(--b0, #e7ecff);
+  border-radius: 100%;
+  padding: var(--ui-button-pd, 5px);
+  width: 30px;
+  height: 30px;
+}
+
 :host(.ui-button-sm) {
   height: var(--ui-button-height-sm, 32px);
   padding: var(--ui-button-padding-sm, 0 12px);

@@ -39,6 +39,7 @@ export * from './lib/components/file-table/file-table';
 export * from './lib/components/graphics/column-graph/column-graph';
 export * from './lib/components/graphics/pie-chart/pie-chart';
 export * from './lib/components/table/table';
+export * from './lib/components/card/card';
 
 // Layouts
 export * from './lib/layout/auth/auth';

@@ -23,6 +23,7 @@ const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
   host: { '[attr.id]': 'null' },
 })
 export class UiInputDate implements FormValueControl<string | null> {
+  // testee
   readonly value = model<string | null>('');
   readonly touched = input<boolean>(false);
   readonly touch = output<void>();
@@ -49,10 +50,7 @@ export class UiInputDate implements FormValueControl<string | null> {
     return errors;
   });
   readonly showErrors = computed(
-    () =>
-      (this.invalid() && this.touched()) ||
-      this.dateError() !== null ||
-      Boolean(this.error()),
+    () => (this.invalid() && this.touched()) || this.dateError() !== null || Boolean(this.error()),
   );
   readonly describedBy = computed(() => {
     if (this.showErrors()) return `${this.id()}-error`;

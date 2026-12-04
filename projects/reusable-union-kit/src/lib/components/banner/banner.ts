@@ -19,7 +19,6 @@ export class UiBanner {
   readonly imgAlt = input<string>('');
   readonly imgWidth = input<number>(160);
   readonly imgHeight = input<number>(209);
-  /** Ative apenas quando o banner estiver acima da dobra (LCP). */
   readonly imgPriority = input<boolean>(false);
 
   readonly buttonClick = output<void>();

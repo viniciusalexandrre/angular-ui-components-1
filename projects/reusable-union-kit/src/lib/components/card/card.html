@@ -1,0 +1,50 @@
+<div class="card">
+  <div class="first-block">
+    <div class="informative">
+      @for (item of informative(); track item.title) {
+        <span>
+          {{ item.title }}
+          <strong>{{ item.description }}</strong>
+        </span>
+      }
+    </div>
+    <div class="actions">
+      @if (status()) {
+        <strong class="status" [class]="status()?.style">
+          {{ status()?.title }}
+        </strong>
+      }
+      <button
+        ui-button
+        type="button"
+        variant="expand"
+        [attr.aria-expanded]="open()"
+        (click)="toggleOpen()"
+      >
+        <img
+          [ngSrc]="open() ? imgExpandBtn().open : imgExpandBtn().closed"
+          alt="image btn expand"
+          width="14"
+          height="14"
+        />
+      </button>
+    </div>
+  </div>
+  @if (open()) {
+    <section class="section">
+      <div class="btn-actions">
+        @for (action of visibleActions(); track action.id) {
+          <button
+            ui-button
+            size="sm"
+            [variant]="selectedActionId() === action.id ? 'primary' : 'secondary'"
+            (click)="selectAction(action)"
+          >
+            {{ action.label }}
+          </button>
+        }
+      </div>
+      <ng-content />
+    </section>
+  }
+</div>
